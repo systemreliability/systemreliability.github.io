@@ -149,12 +149,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/zh/teaching/";
           },
-        },{id: "books-the-godfather",
-          title: 'The Godfather',
-          description: "",
-          section: "Books",handler: () => {
-              window.location.href = "/books/the_godfather/";
-            },},{id: "news-i-joined-the-structural-system-reliability-group-ssrg-at-snu",
+        },{id: "news-i-joined-the-structural-system-reliability-group-ssrg-at-snu",
           title: 'I joined the Structural System Reliability Group (SSRG) at SNU.',
           description: "",
           section: "News",},{id: "news-i-39-ve-completed-my-ph-d",
