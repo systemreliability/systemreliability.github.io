@@ -23,7 +23,7 @@ papers:
     title: Efficient seismic reliability and fragility analysis of lifeline networks
       using subset simulation
     year: '2025'
-    citations: 55
+    citations: 57
   cLfMY9wAAAAJ:UeHWp8X0CEIC:
     title: Risk-informed operation and maintenance of complex lifeline systems using
       parallelized multi-agent deep Q-network
@@ -33,7 +33,7 @@ papers:
     title: Multi-scale seismic reliability assessment of networks by centrality-based
       selective recursive decomposition algorithm
     year: '2021'
-    citations: 27
+    citations: 28
   cLfMY9wAAAAJ:b0M2c_1WBrUC:
     title: 'Seismic performance management of aging road facilities in Korea: Part
       2 - decision-making support technology and its application'
@@ -43,7 +43,7 @@ papers:
     title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for
       seismic reliability and complexity quantification of network connectivity
     year: '2025'
-    citations: 4
+    citations: 6
   cLfMY9wAAAAJ:Y5dfb0dijaUC:
     title: Network reliability analysis and complexity quantification using Bayesian
       network and dual representation
