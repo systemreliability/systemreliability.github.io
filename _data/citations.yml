@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-11-30 12:02:09'
+  last_updated: '2026-12-07 12:00:10'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
@@ -93,11 +93,11 @@ profile:
   user_id: cLfMY9wAAAAJ
 metrics:
   citations:
-    all: 123
-    recent: 123
+    all: 128
+    recent: 128
   h_index:
-    all: 4
-    recent: 4
+    all: 5
+    recent: 5
   i10_index:
     all: 3
     recent: 3
