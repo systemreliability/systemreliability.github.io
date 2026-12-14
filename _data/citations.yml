@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-07 14:01:26'
+  last_updated: '2026-12-14 12:00:12'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
@@ -8,6 +8,8 @@ metadata:
   observed_paper_ids:
   - cLfMY9wAAAAJ:5awf1xo2G04C
   - cLfMY9wAAAAJ:D_sINldO8mEC
+  - cLfMY9wAAAAJ:IUKN3-7HHlwC
+  - cLfMY9wAAAAJ:OTTXONDVkokC
   - cLfMY9wAAAAJ:UeHWp8X0CEIC
   - cLfMY9wAAAAJ:WF5omc3nYNoC
   - cLfMY9wAAAAJ:WqliGbK-hY8C
@@ -87,6 +89,16 @@ papers:
     title: Centrality-based selective recursive decomposition algorithm for efficient
       network reliability analysis
     year: '2020'
+    citations: 0
+  cLfMY9wAAAAJ:OTTXONDVkokC:
+    title: Reliability-based redundancy factor and cascade dynamics in structural
+      system reliability
+    year: '2026'
+    citations: 0
+  cLfMY9wAAAAJ:IUKN3-7HHlwC:
+    title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based
+      subset simulation
+    year: '2026'
     citations: 0
 profile:
   name: Dongkyu Lee
