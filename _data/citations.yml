@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-15 12:00:00'
+  last_updated: '2026-12-14 23:35:35'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
@@ -8,13 +8,13 @@ metadata:
   observed_paper_ids:
   - cLfMY9wAAAAJ:5awf1xo2G04C
   - cLfMY9wAAAAJ:D_sINldO8mEC
-  - cLfMY9wAAAAJ:IUKN3-7HHlwC
-  - cLfMY9wAAAAJ:OTTXONDVkokC
+  - cLfMY9wAAAAJ:QYdC8u9Cj1oC
   - cLfMY9wAAAAJ:UeHWp8X0CEIC
   - cLfMY9wAAAAJ:WF5omc3nYNoC
   - cLfMY9wAAAAJ:WqliGbK-hY8C
   - cLfMY9wAAAAJ:Y5dfb0dijaUC
   - cLfMY9wAAAAJ:b0M2c_1WBrUC
+  - cLfMY9wAAAAJ:dBIO0h50nwkC
   - cLfMY9wAAAAJ:eq2jaN3J8jMC
   - cLfMY9wAAAAJ:qjMakFHDy7sC
   - cLfMY9wAAAAJ:tkaPQYYpVKoC
@@ -25,7 +25,7 @@ papers:
     title: Efficient seismic reliability and fragility analysis of lifeline networks
       using subset simulation
     year: '2025'
-    citations: 57
+    citations: 59
   cLfMY9wAAAAJ:UeHWp8X0CEIC:
     title: Risk-informed operation and maintenance of complex lifeline systems using
       parallelized multi-agent deep Q-network
@@ -35,7 +35,7 @@ papers:
     title: Multi-scale seismic reliability assessment of networks by centrality-based
       selective recursive decomposition algorithm
     year: '2021'
-    citations: 28
+    citations: 29
   cLfMY9wAAAAJ:b0M2c_1WBrUC:
     title: 'Seismic performance management of aging road facilities in Korea: Part
       2 - decision-making support technology and its application'
@@ -45,7 +45,7 @@ papers:
     title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for
       seismic reliability and complexity quantification of network connectivity
     year: '2025'
-    citations: 6
+    citations: 7
   cLfMY9wAAAAJ:Y5dfb0dijaUC:
     title: Network reliability analysis and complexity quantification using Bayesian
       network and dual representation
@@ -100,13 +100,23 @@ papers:
       subset simulation
     year: '2026'
     citations: 0
+  cLfMY9wAAAAJ:QYdC8u9Cj1oC:
+    title: Reliability-based redundancy factor and cascade dynamics in structural
+      system reliability
+    year: '2026'
+    citations: 0
+  cLfMY9wAAAAJ:dBIO0h50nwkC:
+    title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based
+      subset simulation
+    year: '2026'
+    citations: 0
 profile:
   name: Dongkyu Lee
   user_id: cLfMY9wAAAAJ
 metrics:
   citations:
-    all: 128
-    recent: 128
+    all: 132
+    recent: 132
   h_index:
     all: 5
     recent: 5
@@ -119,5 +129,5 @@ citations_by_year:
   '2022': 4
   '2023': 7
   '2024': 17
-  '2025': 41
-  '2026': 58
+  '2025': 28
+  '2026': 74
