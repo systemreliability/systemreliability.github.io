@@ -379,17 +379,15 @@
             </a>
           {% endif %}
           {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
-            <a
-              href="https://plu.mx/a/?doi={{ entry.doi }}"
-              aria-label="PlumX Metrics Detail Page"
-              class="plumx-plum-print-popup d-inline-block"
-              data-badge="true"
-              data-hide-when-empty="true"
-              data-pass-hidden-categories="true"
-              data-popup="right"
-              data-site="plum"
-              role="button"
-            ></a>
+            <plumx-widget
+              style="margin-left: 0.4rem"
+              type="artifact"
+              identifier-type="doi"
+              identifier="{{ entry.doi | escape }}"
+              display="plumprint"
+              site="plumx"
+              config='{"printSize":"tiny","popupDirection":"right","hideWhenEmpty":true,"applyFiltersToMetricsPage":true}'
+            ></plumx-widget>
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}
             <a
