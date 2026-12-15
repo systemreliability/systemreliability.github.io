@@ -1,7 +1,7 @@
 name: Sync content to dklee924.github.io
 
 # systemreliability/systemreliability.github.io 에서
-# _bibliography, assets/img, assets/pdf 폴더와 _data/citation.yml 파일을
+# _bibliography, assets/img, assets/pdf 폴더와 _data/citations.yml 파일을
 # dklee924/dklee924.github.io 의 동일 위치로 자동 동기화합니다.
 #
 # 설치 방법:
@@ -16,7 +16,7 @@ on:
       - "_bibliography/**"
       - "assets/img/**"
       - "assets/pdf/**"
-      - "_data/citation.yml"
+      - "_data/citations.yml"
   workflow_dispatch:
 
 concurrency:
@@ -42,11 +42,11 @@ jobs:
           rsync -av --delete _bibliography/ target/_bibliography/
           rsync -av --delete assets/img/ target/assets/img/
           rsync -av --delete assets/pdf/ target/assets/pdf/
-          if [ -f _data/citation.yml ]; then
+          if [ -f _data/citations.yml ]; then
             mkdir -p target/_data
-            rsync -av _data/citation.yml target/_data/
+            rsync -av _data/citations.yml target/_data/
           else
-            echo "citation.yml not found in source, skipping"
+            echo "citations.yml not found in source, skipping"
           fi
 
       - name: Commit and push if changed
@@ -58,6 +58,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to sync."
           else
-            git commit -m "Sync _bibliography, assets/img, assets/pdf, _data/citation.yml from systemreliability/systemreliability.github.io"
+            git commit -m "Sync _bibliography, assets/img, assets/pdf, _data/citations.yml from systemreliability/systemreliability.github.io"
             git push
           fi
