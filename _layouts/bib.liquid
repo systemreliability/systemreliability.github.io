@@ -300,8 +300,8 @@
         or entry_has_dimensions_badge
         or entry_has_google_scholar_badge
         or entry_has_openalex_badge
-          or entry_has_researchgate_badge
-          or entry_has_plumx_badge
+        or entry_has_researchgate_badge
+        or entry_has_plumx_badge
         or entry_has_inspirehep_badge
       %}
         <div class="badges d-inline-flex align-items-center">
@@ -385,23 +385,23 @@
             </a>
           {% endif %}
           {% if entry_has_researchgate_badge %}
-          <a
-            class="researchgate-badge"
-            href="https://www.researchgate.net/publication/{{ entry.researchgate_id }}"
-            aria-label="ResearchGate link"
-            role="button"
-          >
-            {% assign researchgate_citation_count = 0 %}
-            {% if site.data.citations.researchgate[entry.key] %}
-              {% assign researchgate_citation_count = site.data.citations.researchgate[entry.key].citations %}
-            {% endif %}
-            <img
-              src="https://img.shields.io/badge/ResearchGate-{{ researchgate_citation_count }}-00CCBB?logo=researchgate&labelColor=beige"
-              alt="{{ researchgate_citation_count }} ResearchGate citations"
+            <a
+              class="researchgate-badge"
+              href="https://www.researchgate.net/publication/{{ entry.researchgate_id }}"
+              aria-label="ResearchGate link"
+              role="button"
             >
-          </a>
-        {% endif %}
-        {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
+              {% assign researchgate_citation_count = 0 %}
+              {% if site.data.citations.researchgate[entry.key] %}
+                {% assign researchgate_citation_count = site.data.citations.researchgate[entry.key].citations %}
+              {% endif %}
+              <img
+                src="https://img.shields.io/badge/ResearchGate-{{ researchgate_citation_count }}-00CCBB?logo=researchgate&labelColor=beige"
+                alt="{{ researchgate_citation_count }} ResearchGate citations"
+              >
+            </a>
+          {% endif %}
+          {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
             <plumx-widget
               style="margin-left: 0.0rem"
               type="artifact"
