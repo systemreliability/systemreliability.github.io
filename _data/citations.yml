@@ -131,3 +131,22 @@ citations_by_year:
   '2024': 17
   '2025': 28
   '2026': 74
+researchgate:
+  lee2021multi-scale:
+    citations: 29
+    url: https://www.researchgate.net/publication/355511773_Multi-scale_seismic_reliability_analysis_of_lifeline_networks
+  lee2023risk-informed:
+    citations: 27
+    url: https://www.researchgate.net/publication/373055873_Risk-informed_operation_and_maintenance_decision-making_for_infrastructure_systems_using_a_multi-agent_deep_Q-network
+  kim2024seismic:
+    citations: 6
+    url: https://www.researchgate.net/publication/376264288_Seismic_Performance_Management_of_Infrastructure_Systems_Part_2_Multi-scale_Seismic_Reliability_Analysis
+  lee2025efficient:
+    citations: 60
+    url: https://www.researchgate.net/publication/343330933_Efficient_estimation_of_fragility_curves_of_lifeline_networks_based_on_subset_simulation
+  lee2025dual:
+    citations: 7
+    url: https://www.researchgate.net/publication/394143825_Dual_Graph_Bayesian_Network_for_Multi-Scale_System_Reliability_Analysis
+  lee2026reliability:
+    citations: 0
+    url: https://www.researchgate.net/publication/398891738_Reliability_Analysis_of_Infrastructure_Networks_Based_on_the_Redundancy_Factor
