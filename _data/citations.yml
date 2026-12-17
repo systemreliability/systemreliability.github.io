@@ -132,10 +132,10 @@ citations_by_year:
   '2025': 28
   '2026': 74
 researchgate:
-  lee2021multi-scale:
+  lee2021multi:
     citations: 29
     url: https://www.researchgate.net/publication/355511773_Multi-scale_seismic_reliability_analysis_of_lifeline_networks
-  lee2023risk-informed:
+  lee2023risk:
     citations: 27
     url: https://www.researchgate.net/publication/373055873_Risk-informed_operation_and_maintenance_decision-making_for_infrastructure_systems_using_a_multi-agent_deep_Q-network
   kim2024seismic:
