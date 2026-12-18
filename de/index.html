@@ -73,7 +73,7 @@
       if (img.complete && img.naturalWidth === 0) {
         badge.style.display = 'none';
       }
-      var hideWide = function () { if (!isStatic && img.naturalWidth > 120) { svgError = true; badge.style.display = 'none'; } }; if (img.complete) { hideWide(); } img.addEventListener('load', hideWide); hideWide(); setInterval(hideWide, 2000); fetch(img.src)
+      var hideWide = function () { if (!isStatic && !confirmedPositive && img.naturalWidth > 120) { svgError = true; badge.style.display = 'none'; } }; if (img.complete) { hideWide(); } img.addEventListener('load', hideWide); hideWide(); setInterval(hideWide, 2000); fetch(img.src)
         .then(function (response) {
           return response.ok ? response.text() : '';
         })
@@ -104,7 +104,7 @@
           if (data && data.url) {
             badge.href = data.url; if (img && data.citationCount > 0) { svgError = false; img.src = 'https://img.shields.io/badge/-' + data.citationCount + '-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige'; }
           }
-          if (data && data.citationCount > 0) { confirmedPositive = true; if (img && !svgError) { img.style.removeProperty('display'); } if (!svgError) { badge.style.display = ''; } } if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
+          if (data && data.citationCount > 0) { confirmedPositive = true; if (img) { img.style.removeProperty('display'); } if (!svgError) { badge.style.display = ''; } } if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
             badge.style.display = 'none';
           }
         })
