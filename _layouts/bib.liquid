@@ -287,6 +287,12 @@
         {% assign entry_has_researchgate_badge = true %}
       {% endif %}
 
+      {% assign entry_has_semantic_scholar_badge = false %}
+      {% if entry_is_thesis == false %}
+        {% if entry.doi or entry.arxiv %}
+          {% assign entry_has_semantic_scholar_badge = true %}
+        {% endif %}
+      {% endif %}
       {% assign entry_has_plumx_badge = false %}
       {% if entry.doi %}
         {% assign entry_has_plumx_badge = true %}
@@ -301,6 +307,7 @@
         or entry_has_google_scholar_badge
         or entry_has_openalex_badge
         or entry_has_researchgate_badge
+          or entry_has_semantic_scholar_badge
         or entry_has_plumx_badge
         or entry_has_inspirehep_badge
       %}
@@ -404,7 +411,32 @@
               </a>
             {% endif %}
           {% endif %}
-          {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
+          {% if entry_has_semantic_scholar_badge %}
+        {% if entry.arxiv and entry.doi contains 'arXiv' %}
+          {% assign semantic_scholar_id = entry.arxiv | prepend: 'arXiv:' %}
+          {% assign semantic_scholar_query = entry.arxiv %}
+        {% elsif entry.doi %}
+          {% assign semantic_scholar_id = entry.doi | prepend: 'DOI:' %}
+          {% assign semantic_scholar_query = entry.doi %}
+        {% else %}
+          {% assign semantic_scholar_id = entry.arxiv | prepend: 'arXiv:' %}
+          {% assign semantic_scholar_query = entry.arxiv %}
+        {% endif %}
+        {% capture semantic_scholar_api_url %}https://api.semanticscholar.org/graph/v1/paper/{{ semantic_scholar_id }}?fields=citationCount{% endcapture %}
+        <a
+          class="semantic-scholar-badge"
+          data-semantic-scholar-id="{{ semantic_scholar_id }}"
+          href="https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance"
+          aria-label="Semantic Scholar link"
+          role="button"
+        >
+          <img
+            src="https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=Semantic%20Scholar&color=1857B6&labelColor=beige"
+            alt="Semantic Scholar citation count"
+          >
+        </a>
+      {% endif %}
+      {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
             <plumx-widget
               style="margin-left: 0.0rem"
               type="artifact"
