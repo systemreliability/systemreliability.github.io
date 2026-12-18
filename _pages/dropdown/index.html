@@ -16,7 +16,7 @@
     if (!id) {
       return;
     }
-    var img = badge.querySelector('img');
+    var img = badge.querySelector('img'); if (img && !isStatic) { img.style.setProperty('display', 'none', 'important'); }
     if (img) {
       img.addEventListener('error', function () {
         badge.style.display = 'none';
@@ -55,7 +55,7 @@
           if (data && data.url) {
             badge.href = data.url; if (img && data.citationCount > 0) { svgError = false; img.src = 'https://img.shields.io/badge/-' + data.citationCount + '-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige'; }
           }
-          if (data && data.citationCount > 0) { confirmedPositive = true; if (!svgError) { badge.style.display = ''; } } if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
+          if (data && data.citationCount > 0) { confirmedPositive = true; if (img && !svgError) { img.style.removeProperty('display'); } if (!svgError) { badge.style.display = ''; } } if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
             badge.style.display = 'none';
           }
         })
