@@ -2,7 +2,7 @@ module Jekyll
   module HideCustomBibtex
     def hideCustomBibtex(input)
       keywords = Array(@context.registers[:site].config['filtered_bibtex_keywords'])
-      keywords |= ['openalex_id', 'researchgate_id', 'semanticscholar_id']
+      keywords |= ['openalex_id', 'researchgate_id', 'semanticscholar_id', 'semanticscholar_citations']
 
       keywords.each do |keyword|
         input = input.gsub(/^.*\b#{keyword}\b *= *\{.*$\n/, '')
