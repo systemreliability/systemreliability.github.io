@@ -30,4 +30,23 @@
     gtag('config', 'G-SWBV17QWJF');
   </script> <script defer src="/assets/js/google-analytics-setup.js"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
-  </script> </body> </html>
+  </script> <script>
+  document.querySelectorAll('.openalex-badge').forEach(function (badge) {
+    var match = (badge.getAttribute('href') || '').match(/openalex\.org\/works\/([A-Za-z0-9]+)/);
+    if (!match) {
+      return;
+    }
+    fetch('https://api.openalex.org/works/' + match[1] + '?select=cited_by_count')
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (data) {
+        if (data && data.cited_by_count === 0) {
+          badge.style.display = 'none';
+        }
+      })
+      .catch(function () {
+        // Leave the badge visible if the count cannot be checked.
+      });
+  });
+</script> </body> </html>
