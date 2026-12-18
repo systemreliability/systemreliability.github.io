@@ -132,7 +132,7 @@ citations_by_year:
   '2025': 28
   '2026': 74
 semanticscholar: { lee2023network: { citations: 2, paper_id: d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18, url: https://www.semanticscholar.org/paper/Network-Reliability-Analysis-and-Complexity-Using-Lee-Byun/d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18 } }
-  researchgate:
+researchgate:
   lee2021multi:
     citations: 29
     url: https://www.researchgate.net/publication/349895571
