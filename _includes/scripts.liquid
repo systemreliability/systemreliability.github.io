@@ -338,6 +338,37 @@
   <script defer src="{{ '/assets/js/newsletter.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
+<!-- Hide Semantic Scholar badges with zero citations (count is only known at view time) -->
+<script>
+  document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge) {
+    var id = badge.getAttribute('data-semantic-scholar-id');
+    if (!id) {
+      return;
+    }
+    var check = function (attempt) {
+      fetch('https://api.semanticscholar.org/graph/v1/paper/' + id + '?fields=citationCount')
+        .then(function (response) {
+          if (response.status === 429 && attempt < 3) {
+            setTimeout(function () {
+              check(attempt + 1);
+            }, attempt * 3000);
+            return null;
+          }
+          return response.ok ? response.json() : null;
+        })
+        .then(function (data) {
+          if (data && data.citationCount === 0) {
+            badge.style.display = 'none';
+          }
+        })
+        .catch(function () {
+          // Leave the badge visible if the count cannot be checked.
+        });
+    };
+    check(1);
+  });
+</script>
+
 <!-- Hide OpenAlex badges with zero citations (count is only known at view time) -->
 <script>
   document.querySelectorAll('.openalex-badge').forEach(function (badge) {
