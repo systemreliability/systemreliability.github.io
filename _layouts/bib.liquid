@@ -413,9 +413,9 @@
           {% endif %}
           {% if entry_has_semantic_scholar_badge %}
             {% if entry.semanticscholar_id %}
-          {% assign semantic_scholar_id = entry.semanticscholar_id %}
-          {% assign semantic_scholar_query = entry.semanticscholar_id %}
-        {% elsif entry.arxiv and entry.doi contains 'arXiv' %}
+              {% assign semantic_scholar_id = entry.semanticscholar_id %}
+              {% assign semantic_scholar_query = entry.semanticscholar_id %}
+            {% elsif entry.arxiv and entry.doi contains 'arXiv' %}
               {% assign semantic_scholar_id = entry.arxiv | prepend: 'arXiv:' %}
               {% assign semantic_scholar_query = entry.arxiv %}
             {% elsif entry.doi %}
