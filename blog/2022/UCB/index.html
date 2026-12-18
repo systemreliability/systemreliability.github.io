@@ -26,6 +26,27 @@
     if (!id) {
       return;
     }
+    var img = badge.querySelector('img');
+    if (img) {
+      img.addEventListener('error', function () {
+        badge.style.display = 'none';
+      });
+      if (img.complete && img.naturalWidth === 0) {
+        badge.style.display = 'none';
+      }
+      fetch(img.src)
+        .then(function (response) {
+          return response.ok ? response.text() : '';
+        })
+        .then(function (svg) {
+          if (/rate limited|inaccessible|invalid/i.test(svg)) {
+            badge.style.display = 'none';
+          }
+        })
+        .catch(function () {
+          badge.style.display = 'none';
+        });
+    }
     var check = function (attempt) {
       fetch('https://api.semanticscholar.org/graph/v1/paper/' + id + '?fields=citationCount')
         .then(function (response) {
@@ -41,12 +62,12 @@
           return response.ok ? response.json() : null;
         })
         .then(function (data) {
-          if (data && data.citationCount === 0) {
+          if (!data || !(data.citationCount > 0)) {
             badge.style.display = 'none';
           }
         })
         .catch(function () {
-          // Leave the badge visible if the count cannot be checked.
+          badge.style.display = 'none';
         });
     };
     setTimeout(function () {
