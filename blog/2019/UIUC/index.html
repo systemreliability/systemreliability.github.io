@@ -47,12 +47,12 @@
               },
               attempt * 3000 + index * 700
             );
-            return null;
+            return 'retry';
           }
           return response.ok ? response.json() : null;
         })
         .then(function (data) {
-          if (!data || !(data.citationCount > 0)) {
+          if (data !== 'retry' && (!data || !(data.citationCount > 0))) {
             badge.style.display = 'none';
           }
         })
