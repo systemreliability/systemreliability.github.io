@@ -59,7 +59,7 @@
               attempt * 3000 + index * 700
             );
             } return 'retry'; } if (response.status === 404) { return 'notfound'; } if (!r
-          }
+          
           return response.ok ? response.json() : null;
         })
         .then(function (data) {
@@ -93,7 +93,8 @@
           badge.style.display = 'none';
         }
       })
-      .catch(function () { return;
+      .catch(function () {
+        return;
         // Leave the badge visible if the count cannot be checked.
       });
   });
