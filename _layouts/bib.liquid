@@ -354,12 +354,6 @@
             </a>
           {% endif %}
           {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
-            <a
-              class="google-scholar-badge"
-              href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.scholar_userid }}&citation_for_view={{ site.scholar_userid }}:{{ entry.google_scholar_id }}"
-              aria-label="Google Scholar link"
-              role="button"
-            >
               {% assign citation_count = 0 %}
               {% assign scholar_id_key = site.scholar_userid | append: ':' | append: entry.google_scholar_id %}
               {% assign publication_key = entry.google_scholar_id %}
@@ -377,29 +371,39 @@
                   {% endif %}
                 {% endfor %}
               {% endif %}
+        {% if citation_count > 0 %}
+            <a
+              class="google-scholar-badge"
+              href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.scholar_userid }}&citation_for_view={{ site.scholar_userid }}:{{ entry.google_scholar_id }}"
+              aria-label="Google Scholar link"
+              role="button"
+            >
 
               <img
                 src="https://img.shields.io/badge/scholar-{{ citation_count }}-4285F4?logo=googlescholar&labelColor=beige"
                 alt="{{ citation_count }} Google Scholar citations"
               >
             </a>
+        {% endif %}
           {% endif %}
           {% if entry_has_researchgate_badge %}
+              {% assign researchgate_citation_count = 0 %}
+              {% if site.data.citations.researchgate[entry.key] %}
+                {% assign researchgate_citation_count = site.data.citations.researchgate[entry.key].citations %}
+              {% endif %}
+        {% if researchgate_citation_count > 0 %}
             <a
               class="researchgate-badge"
               href="https://www.researchgate.net/publication/{{ entry.researchgate_id }}"
               aria-label="ResearchGate link"
               role="button"
             >
-              {% assign researchgate_citation_count = 0 %}
-              {% if site.data.citations.researchgate[entry.key] %}
-                {% assign researchgate_citation_count = site.data.citations.researchgate[entry.key].citations %}
-              {% endif %}
               <img
                 src="https://img.shields.io/badge/ResearchGate-{{ researchgate_citation_count }}-00CCBB?logo=researchgate&labelColor=beige"
                 alt="{{ researchgate_citation_count }} ResearchGate citations"
               >
             </a>
+        {% endif %}
           {% endif %}
           {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
             <plumx-widget
