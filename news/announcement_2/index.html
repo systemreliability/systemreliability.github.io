@@ -18,6 +18,36 @@
   </script> <script defer src="/assets/js/google-analytics-setup.js"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/img-comparison-slider@8.0.6/dist/index.min.js" integrity="sha256-EXHg3x1K4oIWdyohPeKX2ZS++Wxt/FRPH7Nl01nat1o=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-element-bundle.min.js" integrity="sha256-BPrwikijIybg9OQC5SYFFqhBjERYOn97tCureFgYH1E=" crossorigin="anonymous"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
   </script> <script>
+  document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge, index) {
+    var id = badge.getAttribute('data-semantic-scholar-id');
+    if (!id) {
+      return;
+    }
+    var check = function (attempt) {
+      fetch('https://api.semanticscholar.org/graph/v1/paper/' + id + '?fields=citationCount')
+        .then(function (response) {
+          if (response.status === 429 && attempt < 3) {
+            setTimeout(function () {
+              check(attempt + 1);
+            }, attempt * 3000 + index * 700);
+            return null;
+          }
+          return response.ok ? response.json() : null;
+        })
+        .then(function (data) {
+          if (data && data.citationCount === 0) {
+            badge.style.display = 'none';
+          }
+        })
+        .catch(function () {
+          // Leave the badge visible if the count cannot be checked.
+        });
+    };
+    setTimeout(function () {
+      check(1);
+    }, index * 700);
+  });
+</script> <script>
   document.querySelectorAll('.openalex-badge').forEach(function (badge) {
     var match = (badge.getAttribute('href') || '').match(/openalex\.org\/(?:works\/)?([A-Za-z0-9]+)/);
     if (!match) {
