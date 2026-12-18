@@ -314,7 +314,7 @@
         <div class="badges d-inline-flex align-items-center">
           {% if site.enable_publication_badges.altmetric and entry_has_altmetric_badge %}
             <span
-              class="altmetric-embed"
+              class="altmetric-embed" style="order: 1"
               data-badge-type="2"
               data-badge-popover="right"
               data-hide-no-mentions="true"
@@ -335,7 +335,7 @@
           {% endif %}
           {% if site.enable_publication_badges.dimensions and entry_has_dimensions_badge %}
             <span
-              class="__dimensions_badge_embed__"
+              class="__dimensions_badge_embed__" style="order: 2"
               {% if entry.doi %}
                 data-doi="{{ entry.doi }}"
               {% else %}
@@ -349,7 +349,7 @@
           {% if entry_has_openalex_badge %}
             {% capture openalex_api_url %}https://api.openalex.org/works/{{ entry.openalex_id }}?select=cited_by_count{% endcapture %}
             <a
-              class="openalex-badge"
+              class="openalex-badge" style="order: 4"
               href="https://openalex.org/works/{{ entry.openalex_id }}"
               aria-label="OpenAlex link"
               role="button"
@@ -380,7 +380,7 @@
             {% endif %}
             {% if citation_count > 0 %}
               <a
-                class="google-scholar-badge"
+                class="google-scholar-badge" style="order: 5"
                 href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.scholar_userid }}&citation_for_view={{ site.scholar_userid }}:{{ entry.google_scholar_id }}"
                 aria-label="Google Scholar link"
                 role="button"
@@ -399,7 +399,7 @@
             {% endif %}
             {% if researchgate_citation_count > 0 %}
               <a
-                class="researchgate-badge"
+                class="researchgate-badge" style="order: 6"
                 href="https://www.researchgate.net/publication/{{ entry.researchgate_id }}"
                 aria-label="ResearchGate link"
                 role="button"
@@ -427,8 +427,8 @@
             {% endif %}
             {% capture semantic_scholar_api_url %}https://api.semanticscholar.org/graph/v1/paper/{{ semantic_scholar_id }}?fields=citationCount{% endcapture %}
             <a
-              class="semantic-scholar-badge"
-              data-semantic-scholar-id="{{ semantic_scholar_id }}"
+              class="semantic-scholar-badge" style="order: 3"
+              data-semantic-scholar-id="{{ semantic_scholar_id }}" {% if entry.semanticscholar_citations %}data-semantic-scholar-static="true"{% endif %}
               href="{% if entry.semanticscholar_id %}https://www.semanticscholar.org/paper/{{ entry.semanticscholar_id }}{% else %}https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance{% endif %}"
               aria-label="Semantic Scholar link"
               role="button"
@@ -441,7 +441,7 @@
           {% endif %}
           {% if site.enable_publication_badges.plumx and entry_has_plumx_badge %}
             <plumx-widget
-              style="margin-left: 0.0rem"
+              style="margin-left: 0.0rem; order: 7"
               type="artifact"
               identifier-type="doi"
               identifier="{{ entry.doi | escape }}"
@@ -452,7 +452,7 @@
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}
             <a
-              href="https://inspirehep.net/literature/{{ entry.inspirehep_id }}"
+              href="https://inspirehep.net/literature/{{ entry.inspirehep_id }}" style="order: 8"
               aria-label="Inspirehep link"
               role="button"
             >
