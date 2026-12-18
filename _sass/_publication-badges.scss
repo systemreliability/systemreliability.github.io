@@ -12,6 +12,7 @@
         --dimensions-openalex-gap: 0.55rem;
         --openalex-scholar-gap: 0.4rem;
         --scholar-researchgate-gap: 0.4rem;
+        --researchgate-semantic-scholar-gap: 0.4rem;
         --metric-badge-height: 20px;
 
         align-items: center;
@@ -34,7 +35,8 @@
 
         .openalex-badge,
         .google-scholar-badge,
-        .researchgate-badge {
+        .researchgate-badge,
+        .semantic-scholar-badge {
           display: inline-flex;
           align-items: center;
         }
@@ -45,7 +47,8 @@
 
         .openalex-badge img,
         .google-scholar-badge img,
-        .researchgate-badge img {
+        .researchgate-badge img,
+        .semantic-scholar-badge img {
           display: block;
           height: var(--metric-badge-height);
           width: auto;
@@ -57,6 +60,13 @@
 
         .google-scholar-badge ~ .researchgate-badge {
           margin-left: var(--scholar-researchgate-gap, 0.45rem) !important;
+        }
+
+        .researchgate-badge ~ .semantic-scholar-badge,
+        .google-scholar-badge ~ .semantic-scholar-badge,
+        .openalex-badge ~ .semantic-scholar-badge,
+        .__dimensions_badge_embed__ ~ .semantic-scholar-badge {
+          margin-left: var(--researchgate-semantic-scholar-gap, 0.45rem) !important;
         }
       }
     }
