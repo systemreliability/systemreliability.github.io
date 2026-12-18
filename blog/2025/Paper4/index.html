@@ -23,7 +23,7 @@
     addBackToTop();
   </script> <script>
   document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge, index) {
-    var id = badge.getAttribute('data-semantic-scholar-id');
+    var id = badge.getAttribute('data-semantic-scholar-id'); var isStatic = badge.getAttribute('data-semantic-scholar-static') === 'true';
     if (!id) {
       return;
     }
@@ -40,25 +40,25 @@
           return response.ok ? response.text() : '';
         })
         .then(function (svg) {
-          if (/rate limited|inaccessible|invalid/i.test(svg)) {
+          if (!isStatic && /resource not found|inaccessible|invalid/i.test(svg)) {
             badge.style.display = 'none';
           }
         })
-        .catch(function () {
+        .catch(function () { return;
           badge.style.display = 'none';
         });
     }
     var check = function (attempt) {
       fetch('https://api.semanticscholar.org/graph/v1/paper/' + id + '?fields=citationCount,url')
         .then(function (response) {
-          if (response.status === 429 && attempt < 3) {
+          if (response.status === 429) { if (attempt < 3) {
             setTimeout(
               function () {
                 check(attempt + 1);
               },
               attempt * 3000 + index * 700
             );
-            return 'retry';
+            } return 'retry'; } if (response.status === 404) { return 'notfound'; } if (!r
           }
           return response.ok ? response.json() : null;
         })
@@ -66,11 +66,11 @@
           if (data && data.url) {
             badge.href = data.url;
           }
-          if (data !== 'retry' && (!data || !(data.citationCount > 0))) {
+          if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
             badge.style.display = 'none';
           }
         })
-        .catch(function () {
+        .catch(function () { return;
           badge.style.display = 'none';
         });
     };
@@ -93,7 +93,7 @@
           badge.style.display = 'none';
         }
       })
-      .catch(function () {
+      .catch(function () { return;
         // Leave the badge visible if the count cannot be checked.
       });
   });
