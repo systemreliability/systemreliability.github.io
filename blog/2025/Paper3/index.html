@@ -22,7 +22,7 @@
     addBackToTop();
   </script> <script>
   document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge, index) {
-    var id = badge.getAttribute('data-semantic-scholar-id'); var isStatic = badge.getAttribute('data-semantic-scholar-static') === 'true';
+    var id = badge.getAttribute('data-semantic-scholar-id'); var isStatic = badge.getAttribute('data-semantic-scholar-static') === 'true'; var confirmedPositive = isStatic; var svgError = false;
     if (!id) {
       return;
     }
@@ -39,7 +39,7 @@
           return response.ok ? response.text() : '';
         })
         .then(function (svg) {
-          if (!isStatic && /resource not found|inaccessible|invalid/i.test(svg)) {
+          if (!isStatic && /rate limited|resource not found|inaccessible|invalid|>0<\/text>/i.test(svg)) { svgError = true;
             badge.style.display = 'none';
           }
         })
@@ -65,7 +65,7 @@
           if (data && data.url) {
             badge.href = data.url;
           }
-          if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
+          if (data && data.citationCount > 0) { confirmedPositive = true; if (!svgError) { badge.style.display = ''; } } if (!isStatic && (data === 'notfound' || (data && typeof data.citationCount === 'number' && data.citationCount === 0))) {
             badge.style.display = 'none';
           }
         })
