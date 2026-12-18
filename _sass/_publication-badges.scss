@@ -8,7 +8,7 @@
       .badges {
         --publication-badge-gap: 0rem;
         --dimensions-badge-scale: 1.05;
-        --dimensions-badge-offset-y: 1px;
+        --dimensions-badge-offset-y: 0px;
         --dimensions-openalex-gap: 0.55rem;
         --openalex-scholar-gap: 0.4rem;
         --scholar-researchgate-gap: 0.4rem;
@@ -56,6 +56,10 @@
 
         .openalex-badge ~ .google-scholar-badge {
           margin-left: var(--openalex-scholar-gap, 0.45rem) !important;
+        }
+
+        plumx-widget {
+          margin-left: -0.35rem !important;
         }
 
         .google-scholar-badge ~ .researchgate-badge {
