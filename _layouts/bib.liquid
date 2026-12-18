@@ -289,7 +289,7 @@
 
       {% assign entry_has_semantic_scholar_badge = false %}
       {% if entry_is_thesis == false %}
-        {% if entry.doi or entry.arxiv %}
+        {% if entry.semanticscholar_id or entry.doi or entry.arxiv %}
           {% assign entry_has_semantic_scholar_badge = true %}
         {% endif %}
       {% endif %}
@@ -355,7 +355,7 @@
               role="button"
             >
               <img
-                src="https://img.shields.io/badge/dynamic/json?url={{ openalex_api_url | url_encode }}&query=$.cited_by_count&label=OpenAlex&color=2f7f6f&labelColor=beige&cacheSeconds=86400"
+                src="https://img.shields.io/badge/dynamic/json?url={{ openalex_api_url | url_encode }}&query=$.cited_by_count&label=&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc%2BPGNpcmNsZSBjeD0nMTInIGN5PSc3JyByPSc1Jy8%2BPGNpcmNsZSBjeD0nNycgY3k9JzE2JyByPSc2Jy8%2BPGNpcmNsZSBjeD0nMTcnIGN5PScxNicgcj0nNicvPjwvc3ZnPg==&color=2f7f6f&labelColor=beige&cacheSeconds=86400"
                 alt="OpenAlex citation count"
               >
             </a>
@@ -412,7 +412,10 @@
             {% endif %}
           {% endif %}
           {% if entry_has_semantic_scholar_badge %}
-            {% if entry.arxiv and entry.doi contains 'arXiv' %}
+            {% if entry.semanticscholar_id %}
+          {% assign semantic_scholar_id = entry.semanticscholar_id %}
+          {% assign semantic_scholar_query = entry.semanticscholar_id %}
+        {% elsif entry.arxiv and entry.doi contains 'arXiv' %}
               {% assign semantic_scholar_id = entry.arxiv | prepend: 'arXiv:' %}
               {% assign semantic_scholar_query = entry.arxiv %}
             {% elsif entry.doi %}
@@ -426,7 +429,7 @@
             <a
               class="semantic-scholar-badge"
               data-semantic-scholar-id="{{ semantic_scholar_id }}"
-              href="https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance"
+              href="{% if entry.semanticscholar_id %}https://www.semanticscholar.org/paper/{{ entry.semanticscholar_id }}{% else %}https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance{% endif %}"
               aria-label="Semantic Scholar link"
               role="button"
             >
