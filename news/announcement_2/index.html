@@ -19,7 +19,7 @@
     addBackToTop();
   </script> <script>
   document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge, index) {
-    var id = badge.getAttribute('data-semantic-scholar-id'); var isStatic = badge.getAttribute('data-semantic-scholar-static') === 'true'; var confirmedPositive = isStatic; var svgError = false;
+    var id = badge.getAttribute('data-semantic-scholar-id'); var isStatic = badge.getAttribute('data-semantic-scholar-static') === 'true'; var confirmedPositive = isStatic; var svgError = false; if (!isStatic) { badge.style.display = 'none'; }
     if (!id) {
       return;
     }
