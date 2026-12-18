@@ -337,3 +337,26 @@
 {% if site.newsletter.enabled %}
   <script defer src="{{ '/assets/js/newsletter.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
+
+
+<!-- Hide OpenAlex badges with zero citations (count is only known at view time) -->
+<script>
+  document.querySelectorAll('.openalex-badge').forEach(function (badge) {
+    var match = (badge.getAttribute('href') || '').match(/openalex\.org\/works\/([A-Za-z0-9]+)/);
+    if (!match) {
+      return;
+    }
+    fetch('https://api.openalex.org/works/' + match[1] + '?select=cited_by_count')
+      .then(function (response) {
+        return response.ok ? response.json() : null;
+      })
+      .then(function (data) {
+        if (data && data.cited_by_count === 0) {
+          badge.style.display = 'none';
+        }
+      })
+      .catch(function () {
+        // Leave the badge visible if the count cannot be checked.
+      });
+  });
+</script>
