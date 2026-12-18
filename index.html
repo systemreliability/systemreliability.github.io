@@ -89,7 +89,7 @@
     var check = function (attempt) {
       fetch('https://api.semanticscholar.org/graph/v1/paper/' + id + '?fields=citationCount,url')
         .then(function (response) {
-          if (response.status === 429) { if (attempt < 3) {
+          if (response.status === 429) { if (attempt < 6) {
             setTimeout(
               function () {
                 check(attempt + 1);
@@ -113,7 +113,7 @@
         });
     };
     setTimeout(function () {
-      check(1);
+      setTimeout(function () { check(1); }, index * 1500);
     }, index * 700);
   });
 </script> <script>
