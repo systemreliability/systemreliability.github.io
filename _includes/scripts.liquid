@@ -353,7 +353,7 @@
       if (img.complete && img.naturalWidth === 0) {
         badge.style.display = 'none';
       }
-      var hideWide = function () { if (!isStatic && img.naturalWidth > 120) { svgError = true; badge.style.display = 'none'; } }; if (img.complete) { hideWide(); } img.addEventListener('load', hideWide); fetch(img.src)
+      var hideWide = function () { if (!isStatic && img.naturalWidth > 120) { svgError = true; badge.style.display = 'none'; } }; if (img.complete) { hideWide(); } img.addEventListener('load', hideWide); hideWide(); setInterval(hideWide, 2000); fetch(img.src)
         .then(function (response) {
           return response.ok ? response.text() : '';
         })
