@@ -289,7 +289,8 @@
 
       {% assign entry_has_semantic_scholar_badge = false %}
       {% if entry_is_thesis == false %}
-        {% assign semantic_scholar_data = site.data.citations.semanticscholar[entry.key] %}{% if semantic_scholar_data.paper_id or entry.doi or entry.arxiv %}
+        {% assign semantic_scholar_data = site.data.citations.semanticscholar[entry.key] -%}
+        {%- if semantic_scholar_data.paper_id or entry.doi or entry.arxiv %}
           {% assign entry_has_semantic_scholar_badge = true %}
         {% endif %}
       {% endif %}
