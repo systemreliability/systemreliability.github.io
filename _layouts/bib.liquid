@@ -434,7 +434,7 @@
             {% capture semantic_scholar_api_url %}https://api.semanticscholar.org/graph/v1/paper/{{ semantic_scholar_id }}?fields=citationCount{% endcapture %}
             <a
               class="semantic-scholar-badge"
-              style="order: 3"
+              style="order: 3{% unless semantic_scholar_data.citations %}; display: none{% endunless %}"
               data-semantic-scholar-id="{{ semantic_scholar_id }}"
               {% if semantic_scholar_data.citations %}
                 data-semantic-scholar-static="true"
