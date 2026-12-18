@@ -434,7 +434,7 @@
               role="button"
             >
               <img
-                src="https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=&logo=semanticscholar&logoColor=1857B6&color=1857B6&labelColor=beige&cacheSeconds=86400"
+                src="{% if entry.semanticscholar_citations %}https://img.shields.io/badge/-{{ entry.semanticscholar_citations }}-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige&cacheSeconds=86400{% else %}https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=&logo=semanticscholar&logoColor=1857B6&color=1857B6&labelColor=beige&cacheSeconds=86400{% endif %}"
                 alt="Semantic Scholar citation count"
               >
             </a>
