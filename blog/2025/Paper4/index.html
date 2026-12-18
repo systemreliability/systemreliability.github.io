@@ -23,7 +23,7 @@
     addBackToTop();
   </script> <script>
   document.querySelectorAll('.openalex-badge').forEach(function (badge) {
-    var match = (badge.getAttribute('href') || '').match(/openalex\.org\/works\/([A-Za-z0-9]+)/);
+    var match = (badge.getAttribute('href') || '').match(/openalex\.org\/(?:works\/)?([A-Za-z0-9]+)/);
     if (!match) {
       return;
     }
