@@ -289,7 +289,7 @@
 
       {% assign entry_has_semantic_scholar_badge = false %}
       {% if entry_is_thesis == false %}
-        {% if entry.semanticscholar_id or entry.doi or entry.arxiv %}
+        {% assign semantic_scholar_data = site.data.citations.semanticscholar[entry.key] %}{% if semantic_scholar_data.paper_id or entry.doi or entry.arxiv %}
           {% assign entry_has_semantic_scholar_badge = true %}
         {% endif %}
       {% endif %}
@@ -417,9 +417,9 @@
             {% endif %}
           {% endif %}
           {% if entry_has_semantic_scholar_badge %}
-            {% if entry.semanticscholar_id %}
-              {% assign semantic_scholar_id = entry.semanticscholar_id %}
-              {% assign semantic_scholar_query = entry.semanticscholar_id %}
+            {% if semantic_scholar_data.paper_id %}
+              {% assign semantic_scholar_id = semantic_scholar_data.paper_id %}
+              {% assign semantic_scholar_query = semantic_scholar_data.paper_id %}
             {% elsif entry.arxiv and entry.doi contains 'arXiv' %}
               {% assign semantic_scholar_id = entry.arxiv | prepend: 'arXiv:' %}
               {% assign semantic_scholar_query = entry.arxiv %}
@@ -435,15 +435,15 @@
               class="semantic-scholar-badge"
               style="order: 3"
               data-semantic-scholar-id="{{ semantic_scholar_id }}"
-              {% if entry.semanticscholar_citations %}
+              {% if semantic_scholar_data.citations %}
                 data-semantic-scholar-static="true"
               {% endif %}
-              href="{% if entry.semanticscholar_id %}https://www.semanticscholar.org/paper/{{ entry.semanticscholar_id }}{% else %}https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance{% endif %}"
+              href="{% if semantic_scholar_data.paper_id %}https://www.semanticscholar.org/paper/{{ semantic_scholar_data.paper_id }}{% else %}https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance{% endif %}"
               aria-label="Semantic Scholar link"
               role="button"
             >
               <img
-                src="{% if entry.semanticscholar_citations %}https://img.shields.io/badge/-{{ entry.semanticscholar_citations }}-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige&cacheSeconds=86400{% else %}https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=&logo=semanticscholar&logoColor=1857B6&color=1857B6&labelColor=beige&cacheSeconds=86400{% endif %}"
+                src="{% if semantic_scholar_data.citations %}https://img.shields.io/badge/-{{ semantic_scholar_data.citations }}-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige&cacheSeconds=86400{% else %}https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=&logo=semanticscholar&logoColor=1857B6&color=1857B6&labelColor=beige&cacheSeconds=86400{% endif %}"
                 alt="Semantic Scholar citation count"
               >
             </a>
