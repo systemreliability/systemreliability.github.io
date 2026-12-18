@@ -60,7 +60,7 @@
   </script> <script defer src="/assets/js/google-analytics-setup.js"></script> <script defer src="/assets/js/progress-bar.js?2f30e0e6801ea8f5036fa66e1ab0a71a" type="text/javascript"></script> <script src="/assets/js/vanilla-back-to-top.min.js?f40d453793ff4f64e238e420181a1d17"></script> <script>
     addBackToTop();
   </script> <script>
-  document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge, index) {
+  document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('.semantic-scholar-badge').forEach(function (badge, index) {
     var id = badge.getAttribute('data-semantic-scholar-id'); var isStatic = badge.getAttribute('data-semantic-scholar-static') === 'true'; var confirmedPositive = isStatic; var svgError = false; if (!isStatic) { badge.style.display = 'none'; }
     if (!id) {
       return;
@@ -114,7 +114,7 @@
     };
     setTimeout(function () {
       setTimeout(function () { check(1); }, index * 1500);
-    }, index * 700);
+    }, index * 700); });
   });
 </script> <script>
   document.querySelectorAll('.openalex-badge').forEach(function (badge) {
