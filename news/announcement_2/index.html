@@ -55,7 +55,7 @@
               attempt * 3000 + index * 700
             );
             } return 'retry'; } if (response.status === 404) { return 'notfound'; } if (!r
-          
+
           return response.ok ? response.json() : null;
         })
         .then(function (data) {
