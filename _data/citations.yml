@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-14 23:35:35'
+  last_updated: '2026-12-19 23:35:35'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
@@ -30,7 +30,7 @@ papers:
     title: Risk-informed operation and maintenance of complex lifeline systems using
       parallelized multi-agent deep Q-network
     year: '2023'
-    citations: 28
+    citations: 29
   cLfMY9wAAAAJ:qjMakFHDy7sC:
     title: Multi-scale seismic reliability assessment of networks by centrality-based
       selective recursive decomposition algorithm
@@ -50,7 +50,7 @@ papers:
     title: Network reliability analysis and complexity quantification using Bayesian
       network and dual representation
     year: '2023'
-    citations: 3
+    citations: 4
   cLfMY9wAAAAJ:hMod-77fHWUC:
     title: Development of seismic reliability analysis methods for large-scale infrastructure
       networks
@@ -115,8 +115,8 @@ profile:
   user_id: cLfMY9wAAAAJ
 metrics:
   citations:
-    all: 132
-    recent: 132
+    all: 134
+    recent: 134
   h_index:
     all: 5
     recent: 5
@@ -127,10 +127,10 @@ metrics:
 citations_by_year:
   '2021': 1
   '2022': 4
-  '2023': 7
+  '2023': 8
   '2024': 17
-  '2025': 28
-  '2026': 74
+  '2025': 24
+  '2026': 79
 semanticscholar: { lee2021multi: { citations: 21, paper_id: e4701e1423b319026d1750fecada4477f2ffd49a, url: https://www.semanticscholar.org/paper/e4701e1423b319026d1750fecada4477f2ffd49a }, lee2023risk: { citations: 26, paper_id: 60176afe680ab53b278ac834374e67ac12a5ea44, url: https://www.semanticscholar.org/paper/60176afe680ab53b278ac834374e67ac12a5ea44 }, kim2024seismic: { citations: 5, paper_id: b1ad6ff1743af13b7ecd2af47ba7357507d027b1, url: https://www.semanticscholar.org/paper/b1ad6ff1743af13b7ecd2af47ba7357507d027b1 }, lee2025efficient: { citations: 54, paper_id: dcd45232ec45dd1e7c7191a10dd953acfb25a56b, url: https://www.semanticscholar.org/paper/dcd45232ec45dd1e7c7191a10dd953acfb25a56b }, lee2025dual: { citations: 7, paper_id: c3cf5d2d334da48390cb6c3e53ff2a1935186300, url: https://www.semanticscholar.org/paper/c3cf5d2d334da48390cb6c3e53ff2a1935186300 }, lee2023network: { citations: 2, paper_id: d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18, url: https://www.semanticscholar.org/paper/Network-Reliability-Analysis-and-Complexity-Using-Lee-Byun/d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18 } }
 researchgate:
   lee2021multi:
