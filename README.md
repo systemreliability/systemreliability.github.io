@@ -1,4 +1,4 @@
-# Personal Google Scholar updates on macOS
+# Personal citation updates on macOS
 
 The website keeps its existing publication list, badges, and
 `site.data.citations.metadata/papers` interface. Google Scholar collection now
@@ -7,7 +7,7 @@ site and run offline tests; it never runs the Scholar collector.
 
 ## What is fetched and stored
 
-Each live attempt first retrieves the current
+The Google Scholar collector first retrieves the current
 [robots.txt](https://scholar.google.com/robots.txt). Only if its applicable rules
 allow the exact URL, it retrieves
 [the basic public profile](https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en)
@@ -21,7 +21,7 @@ on the basic page. Detail/search links are parsed as identifiers only, never
 followed. Papers outside that page keep their previous values. The bibliography
 and badge templates are unchanged.
 
-Only after all validation succeeds, the updater atomically writes
+After validating each source separately, the updater atomically writes
 `_data/citations.yml`, commits that file only, and pushes to `origin/main`.
 The YAML contains the existing `metadata` and `papers` objects plus `profile`,
 `metrics`, and `citations_by_year`. Each metric has `all` and `recent` values;
@@ -32,10 +32,25 @@ Jekyll reads this YAML file directly as `site.data.citations`. Changes to it tri
 
 HTTP 403/429, any non-200 status, redirects, CAPTCHA, denied/unreadable robots.txt,
 unexpected markup, missing/invalid fields, or inconsistent totals stop the
-attempt immediately. They do not overwrite data, update a success timestamp,
-commit, or push. A profile-wide lock prevents concurrent runs and an attempt
+Google Scholar attempt immediately. The previous Google data and timestamp
+are retained. Other verified badge changes can still be published. A profile-wide lock prevents concurrent runs and an attempt
 record permits at most one live attempt per local calendar day, including failed
 attempts. Do not remove this record to retry a blocked request.
+
+## Publication badges
+
+The same process reads the `semanticscholar` and `researchgate` URLs in
+`_data/citations.yml`. It checks paper IDs against the Semantic Scholar Graph
+batch API and reads ResearchGate citation headings on permitted public pages.
+A missing count keeps its previous value. Check stderr for incomplete runs.
+All verified changes share one commit. No separate schedule is needed.
+
+For optional web lookup of missing badge counts, install with
+`BADGE_WEB=1 bash bin/install_scholar_launchd.sh`. This adds `--badge-web`
+and requires a signed-in Codex CLI at `~/.local/bin/codex`. It sends public
+paper URLs to a read-only web search session and uses Codex quota. Web results
+can be stale or incomplete. The Google Scholar collector never uses this path.
+Reinstall without the variable to disable web lookup.
 
 ## Installation (personal macOS)
 
@@ -87,7 +102,7 @@ counts against the basic profile content already available to you. Check
 `git show --stat HEAD`, the Actions deployment result, and the website's existing
 Scholar badges/update date. No live snapshot is seeded from a test fixture.
 An actual first run can be blocked by Scholar; a blocked run is not a successful
-extraction and must leave the existing website data in place.
+extraction and must leave the existing Google Scholar data in place.
 
 Without `--publish`, the command validates but does not change data or Git.
 This still consumes the day's live attempt; do not run a check followed by
