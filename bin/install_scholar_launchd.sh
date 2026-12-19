@@ -32,6 +32,8 @@ job = {
     "StandardErrorPath": str(logs / "stderr.log"),
     "EnvironmentVariables": {"PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin", "PYTHONUNBUFFERED": "1"},
 }
+if os.environ.get("BADGE_WEB") == "1":
+    job["ProgramArguments"].append("--badge-web")
 fd, temporary = tempfile.mkstemp(dir=pathlib.Path(target).parent)
 try:
     with os.fdopen(fd, "wb") as stream:

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""One robots check and one public profile request, on macOS only.
+"""Weekly macOS citation updates. Google uses only robots.txt and the basic profile.
 
-No scholarly/browser/proxy/retry/detail-page/pagination code is used.
+Public badge URLs are handled separately.
 All parsing and validation precede any data change or Git write.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import copy
 from datetime import datetime, timezone, date
 import fcntl
@@ -341,7 +342,7 @@ def publish(repo, data, expected_head):
     try:
         atomic_write(path, data)
         git(repo, "add", "--", str(OUTPUT))
-        git(repo, "commit", "-m", "Update Scholar profile from validated macOS collection", "--", str(OUTPUT))
+        git(repo, "commit", "-m", "Update publication citations from macOS", "--", str(OUTPUT))
         committed = True
         git(repo, "push", "origin", "HEAD:main")
     except Exception:
@@ -355,7 +356,7 @@ def publish(repo, data, expected_head):
         raise
 
 
-def run(repo, publish_data=False):
+def run(repo, publish_data=False, use_web=False):
     if sys.platform != "darwin" or os.environ.get("GITHUB_ACTIONS"):
         raise UpdateError("Live collection is allowed only on personal macOS, never GitHub Actions")
     repo = repo.resolve()
@@ -374,25 +375,44 @@ def run(repo, publish_data=False):
         if attempt.exists() and attempt.read_text().strip() == today:
             raise UpdateError("Already attempted today; no retry, including after a block")
         attempt.write_text(today + "\n")
-        data = collect(previous)
-        print("Validated profile metrics and", len(data["metadata"]["observed_paper_ids"]), "visible publications")
-        if publish_data:
+        from publication_counts import collect_badges, apply_counts
+        failures = []
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            badges = pool.submit(collect_badges, previous, USER_AGENT, NoRedirect(), robots_allows, use_web)
+            try:
+                data = collect(previous)
+                print("Validated profile metrics and", len(data["metadata"]["observed_paper_ids"]), "visible publications")
+            except Exception as exc:
+                data = copy.deepcopy(previous)
+                failures.append("Google Scholar: " + str(exc))
+            try:
+                missing = apply_counts(data, badges.result())
+                if missing:
+                    failures.append(f"{len(missing)} unverified badge counts")
+            except Exception as exc:
+                failures.append("Publication badges: " + str(exc))
+        if publish_data and data != previous:
             publish(repo, data, head)
             print("Updated", OUTPUT, "and pushed its validated commit")
-        else:
+        elif not publish_data:
             print("Check only: data and Git unchanged; next live attempt is tomorrow")
+        else:
+            print("No changes to publish")
+        if failures:
+            raise UpdateError("Incomplete collection: " + ", ".join(failures))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--publish", action="store_true", help="Write validated YAML, commit and push")
+    parser.add_argument("--badge-web", action="store_true", help="Allow local Codex web lookup for missing badge counts")
     args = parser.parse_args()
     try:
-        print(datetime.now(timezone.utc).isoformat(), "Starting basic-profile collection", flush=True)
-        run(args.repo, args.publish)
+        print(datetime.now(timezone.utc).isoformat(), "Starting citation collection", flush=True)
+        run(args.repo, args.publish, args.badge_web)
     except Exception as exc:
-        print(datetime.now(timezone.utc).isoformat(), "Scholar update stopped:", str(exc), file=sys.stderr)
+        print(datetime.now(timezone.utc).isoformat(), "Citation update warning:", str(exc), file=sys.stderr)
         return 1
     return 0
 

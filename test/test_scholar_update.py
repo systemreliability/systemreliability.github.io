@@ -7,11 +7,15 @@ import os
 import re
 from pathlib import Path
 import tempfile
+import sys
 import unittest
-from unittest.mock import patch, Mock
+from unittest.mock import patch, Mock, MagicMock
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "bin"))
+import publication_counts as badges
+
 spec = importlib.util.spec_from_file_location("scholar_update", ROOT / "bin/update_scholar_citations.py")
 updater = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(updater)
@@ -213,6 +217,79 @@ class ScholarTests(unittest.TestCase):
     def test_existing_real_yaml_is_accepted(self):
         data = updater.load_existing(ROOT)
         self.assertGreaterEqual(len(data["papers"]), 12)
+
+
+
+class BadgeTests(unittest.TestCase):
+    def setUp(self):
+        self.data = updater.load_existing(ROOT)
+        self.ss = badges.targets(self.data, badges.SS)
+        self.rg = badges.targets(self.data, badges.RG)
+
+    def test_badge_urls_and_matching_ids(self):
+        self.assertTrue(self.rg and self.ss)
+        next(iter(self.data["semanticscholar"].values()))["paper_id"] = "bad"
+        with self.assertRaises(ValueError):
+            badges.targets(self.data, badges.SS)
+
+    def test_batch_identity_and_missing_counts(self):
+        rows = [{"paperId": pid, "citationCount": 17} for pid in self.ss.values()]
+        rows[0]["paperId"] = "unrelated"
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.status = 200
+        response.geturl.return_value = badges.API
+        response.read.return_value = badges.json.dumps(rows)
+        counts = badges.semantic_counts(self.ss, opener, "test")
+        self.assertNotIn(next(iter(self.ss)), counts)
+        self.assertEqual(len(counts), len(rows) - 1)
+
+    def test_blocked_sources_and_partial_web_result(self):
+        url = next(iter(self.rg))
+        old = copy.deepcopy(self.data)
+        with patch.object(badges, "semantic_counts", side_effect=ValueError("429")), \
+             patch.object(badges, "researchgate_counts", return_value=({}, list(self.rg))), \
+             patch.object(badges, "web_counts", return_value={url: 42, next(iter(self.ss)): False}):
+            counts = badges.collect_badges(self.data, "test", updater.NoRedirect(), updater.robots_allows, True)
+        self.assertEqual(counts, {url: 42})
+        badges.apply_counts(self.data, counts)
+        next(iter(old["researchgate"].values()))["citations"] = 42
+        self.assertEqual(self.data, old)
+
+    def test_profile_failure_still_publishes_verified_badges(self):
+        url = next(iter(self.ss))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(updater.sys, "platform", "darwin"), \
+             patch.dict(os.environ, {}, clear=True), patch.object(Path, "home", return_value=Path(tmp)), \
+             patch.object(updater, "preflight", return_value="HEAD"), \
+             patch.object(updater, "collect", side_effect=ValueError("blocked")), \
+             patch.object(badges, "collect_badges", return_value={url: 99}), \
+             patch.object(updater, "publish") as publish:
+            with self.assertRaises(updater.UpdateError):
+                updater.run(ROOT, True)
+            saved = publish.call_args.args[1]
+            self.assertEqual(saved["metadata"], self.data["metadata"])
+            self.assertEqual(next(iter(saved["semanticscholar"].values()))["citations"], 99)
+
+    def test_web_labels_only_from_known_urls(self):
+        rg, ss = next(iter(self.rg)), next(iter(self.ss))
+
+        def write_labels(cmd, **kwargs):
+            path = Path(cmd[cmd.index("-o") + 1])
+            path.write_text(badges.json.dumps({rg: "Citations (0)", ss: "26 Citations",
+                                               "other": "9 Citations"}))
+        with patch.object(badges.subprocess, "run", side_effect=write_labels):
+            self.assertEqual(badges.web_counts([rg, ss]), {rg: 0, ss: 26})
+
+    def test_public_page_excludes_references(self):
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        url = next(iter(self.rg))
+        response.geturl.side_effect = ["https://www.researchgate.net/robots.txt", url]
+        response.status = 200
+        response.read.side_effect = [b"User-agent: *\nAllow: /",
+                                     b"<h1>Title</h1><h2>References (89)</h2><h2>Citations (5)</h2>"]
+        counts, _ = badges.researchgate_counts([url], opener, "test", updater.robots_allows)
+        self.assertEqual(counts, {url: 5})
 
 
 if __name__ == "__main__":
