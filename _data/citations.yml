@@ -1,13 +1,18 @@
 metadata:
-  last_updated: '2026-12-19 23:35:35'
+  last_updated: '2026-12-21 12:00:11'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
   source: public_profile_html
   scope: basic_profile_only
   observed_paper_ids:
+  - cLfMY9wAAAAJ:3htObqc8RwsC
   - cLfMY9wAAAAJ:5awf1xo2G04C
   - cLfMY9wAAAAJ:D_sINldO8mEC
+  - cLfMY9wAAAAJ:KbBQZpvPDL4C
+  - cLfMY9wAAAAJ:ODE9OILHJdcC
+  - cLfMY9wAAAAJ:OR75R8vi5nAC
+  - cLfMY9wAAAAJ:OcBU2YAGkTUC
   - cLfMY9wAAAAJ:QYdC8u9Cj1oC
   - cLfMY9wAAAAJ:UeHWp8X0CEIC
   - cLfMY9wAAAAJ:WF5omc3nYNoC
@@ -15,10 +20,12 @@ metadata:
   - cLfMY9wAAAAJ:Y5dfb0dijaUC
   - cLfMY9wAAAAJ:b0M2c_1WBrUC
   - cLfMY9wAAAAJ:dBIO0h50nwkC
-  - cLfMY9wAAAAJ:eq2jaN3J8jMC
+  - cLfMY9wAAAAJ:fFSKOagxvKUC
   - cLfMY9wAAAAJ:qjMakFHDy7sC
   - cLfMY9wAAAAJ:tkaPQYYpVKoC
   - cLfMY9wAAAAJ:ufrVoPGSRksC
+  - cLfMY9wAAAAJ:yFnVuubrUp4C
+  - cLfMY9wAAAAJ:yMeIxYmEMEAC
   unobserved_papers: preserved; counts may be older
 papers:
   cLfMY9wAAAAJ:ufrVoPGSRksC:
@@ -45,7 +52,7 @@ papers:
     title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for
       seismic reliability and complexity quantification of network connectivity
     year: '2025'
-    citations: 7
+    citations: 8
   cLfMY9wAAAAJ:Y5dfb0dijaUC:
     title: Network reliability analysis and complexity quantification using Bayesian
       network and dual representation
@@ -88,7 +95,7 @@ papers:
   cLfMY9wAAAAJ:5awf1xo2G04C:
     title: Centrality-based selective recursive decomposition algorithm for efficient
       network reliability analysis
-    year: '2020'
+    year: ''
     citations: 0
   cLfMY9wAAAAJ:OTTXONDVkokC:
     title: Reliability-based redundancy factor and cascade dynamics in structural
@@ -108,15 +115,49 @@ papers:
   cLfMY9wAAAAJ:dBIO0h50nwkC:
     title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based
       subset simulation
-    year: '2026'
+    year: ''
+    citations: 0
+  cLfMY9wAAAAJ:3htObqc8RwsC:
+    title: 부분집합 시뮬레이션 기반 사회기반시설 네트워크의 지진취약도 분석
+    year: '2023'
+    citations: 0
+  cLfMY9wAAAAJ:yFnVuubrUp4C:
+    title: 대규모 복잡 시스템의 신뢰성 해석을 위한 계층적 행렬 기반 시스템 신뢰성 방법론
+    year: '2023'
+    citations: 0
+  cLfMY9wAAAAJ:OR75R8vi5nAC:
+    title: 다중-에이전트 이중 심층 Q-신경망 기반 도로망 관리 의사결정
+    year: '2021'
+    citations: 0
+  cLfMY9wAAAAJ:fFSKOagxvKUC:
+    title: 네트워크 중심성 기반 재귀 분해법을 이용한 대규모 네트워크의 다중스케일 신뢰성 해석
+    year: '2020'
+    citations: 0
+  cLfMY9wAAAAJ:ODE9OILHJdcC:
+    title: 네트워크 중심성 기반 선택적 재귀 분해 알고리즘을 활용한 효율적 시스템 신뢰성 해석
+    year: '2019'
+    citations: 0
+  cLfMY9wAAAAJ:OcBU2YAGkTUC:
+    title: 도로망 레질리언스 기반 교량 내진보강 최적 의사결정을 위한 확률기반 모델링, 추론 및 최적화
+    year: '2018'
+    citations: 0
+  cLfMY9wAAAAJ:yMeIxYmEMEAC:
+    title: Parallelized multi-agent deep reinforcement learning for optimal maintenance
+      of large-scale infrastructure systems
+    year: ''
+    citations: 0
+  cLfMY9wAAAAJ:KbBQZpvPDL4C:
+    title: Combining Rao-Blackwellization and importance sampling for connectivity
+      reliability analysis of networks with dependent components
+    year: ''
     citations: 0
 profile:
   name: Dongkyu Lee
   user_id: cLfMY9wAAAAJ
 metrics:
   citations:
-    all: 134
-    recent: 134
+    all: 135
+    recent: 135
   h_index:
     all: 5
     recent: 5
@@ -130,8 +171,32 @@ citations_by_year:
   '2023': 8
   '2024': 17
   '2025': 24
-  '2026': 79
-semanticscholar: { lee2021multi: { citations: 21, paper_id: e4701e1423b319026d1750fecada4477f2ffd49a, url: https://www.semanticscholar.org/paper/e4701e1423b319026d1750fecada4477f2ffd49a }, lee2023risk: { citations: 26, paper_id: 60176afe680ab53b278ac834374e67ac12a5ea44, url: https://www.semanticscholar.org/paper/60176afe680ab53b278ac834374e67ac12a5ea44 }, kim2024seismic: { citations: 5, paper_id: b1ad6ff1743af13b7ecd2af47ba7357507d027b1, url: https://www.semanticscholar.org/paper/b1ad6ff1743af13b7ecd2af47ba7357507d027b1 }, lee2025efficient: { citations: 54, paper_id: dcd45232ec45dd1e7c7191a10dd953acfb25a56b, url: https://www.semanticscholar.org/paper/dcd45232ec45dd1e7c7191a10dd953acfb25a56b }, lee2025dual: { citations: 7, paper_id: c3cf5d2d334da48390cb6c3e53ff2a1935186300, url: https://www.semanticscholar.org/paper/c3cf5d2d334da48390cb6c3e53ff2a1935186300 }, lee2023network: { citations: 2, paper_id: d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18, url: https://www.semanticscholar.org/paper/Network-Reliability-Analysis-and-Complexity-Using-Lee-Byun/d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18 } }
+  '2026': 80
+semanticscholar:
+  lee2021multi:
+    citations: 21
+    paper_id: e4701e1423b319026d1750fecada4477f2ffd49a
+    url: https://www.semanticscholar.org/paper/e4701e1423b319026d1750fecada4477f2ffd49a
+  lee2023risk:
+    citations: 26
+    paper_id: 60176afe680ab53b278ac834374e67ac12a5ea44
+    url: https://www.semanticscholar.org/paper/60176afe680ab53b278ac834374e67ac12a5ea44
+  kim2024seismic:
+    citations: 5
+    paper_id: b1ad6ff1743af13b7ecd2af47ba7357507d027b1
+    url: https://www.semanticscholar.org/paper/b1ad6ff1743af13b7ecd2af47ba7357507d027b1
+  lee2025efficient:
+    citations: 54
+    paper_id: dcd45232ec45dd1e7c7191a10dd953acfb25a56b
+    url: https://www.semanticscholar.org/paper/dcd45232ec45dd1e7c7191a10dd953acfb25a56b
+  lee2025dual:
+    citations: 7
+    paper_id: c3cf5d2d334da48390cb6c3e53ff2a1935186300
+    url: https://www.semanticscholar.org/paper/c3cf5d2d334da48390cb6c3e53ff2a1935186300
+  lee2023network:
+    citations: 2
+    paper_id: d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18
+    url: https://www.semanticscholar.org/paper/Network-Reliability-Analysis-and-Complexity-Using-Lee-Byun/d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18
 researchgate:
   lee2021multi:
     citations: 29
