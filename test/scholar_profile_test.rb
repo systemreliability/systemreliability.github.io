@@ -13,7 +13,8 @@ class ScholarProfileTest < Minitest::Test
     assert_equal expected, template.render!({ "author" => "cLfMY9wAAAAJ", "article" => key.split(":").last }, registers: { site: @site })
     # Use the existing badge's data lookup unchanged.
     layout = File.read(File.expand_path("../_layouts/bib.liquid", __dir__))
-    fragment = layout.split("{% assign citation_count = 0 %}", 2).last.split("<img", 2).first
+    # Stop before the badge's display guard so the parsed fragment has balanced Liquid tags.
+    fragment = layout.split("{% assign citation_count = 0 %}", 2).last.split("{% if citation_count > 0 %}", 2).first
     rendered = Liquid::Template.parse("{% assign citation_count = 0 %}" + fragment + "{{ citation_count }}").render!(
       "site" => { "scholar_userid" => "cLfMY9wAAAAJ", "data" => @site.data },
       "entry" => { "google_scholar_id" => key.split(":").last }
