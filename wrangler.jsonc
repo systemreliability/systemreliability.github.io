@@ -5,7 +5,7 @@
     "enabled": true
   },
   "build": {
-    "command": "bundle exec jekyll build"
+    "command": "LANG=C.UTF-8 LC_ALL=C.UTF-8 RUBYOPT='-EUTF-8' bundle exec jekyll build"
   },
   "assets": {
     "directory": "_site"
