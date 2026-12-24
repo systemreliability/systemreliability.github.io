@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-21 12:00:11'
+  last_updated: '2026-12-24 12:00:11'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
@@ -43,30 +43,25 @@ papers:
       selective recursive decomposition algorithm
     year: '2021'
     citations: 29
+  cLfMY9wAAAAJ:tkaPQYYpVKoC:
+    title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for
+      seismic reliability and complexity quantification of network connectivity
+    year: '2025'
+    citations: 9
   cLfMY9wAAAAJ:b0M2c_1WBrUC:
     title: 'Seismic performance management of aging road facilities in Korea: Part
       2 - decision-making support technology and its application'
     year: '2024'
     citations: 6
-  cLfMY9wAAAAJ:tkaPQYYpVKoC:
-    title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for
-      seismic reliability and complexity quantification of network connectivity
-    year: '2025'
-    citations: 8
   cLfMY9wAAAAJ:Y5dfb0dijaUC:
     title: Network reliability analysis and complexity quantification using Bayesian
       network and dual representation
     year: '2023'
     citations: 4
-  cLfMY9wAAAAJ:hMod-77fHWUC:
-    title: Development of seismic reliability analysis methods for large-scale infrastructure
-      networks
-    year: '2023'
-    citations: 0
-  cLfMY9wAAAAJ:WF5omc3nYNoC:
-    title: Maintenance decision-making for infrastructure systems using clustering-based
-      cooperative multi-agent deep Q-network
-    year: '2022'
+  cLfMY9wAAAAJ:QYdC8u9Cj1oC:
+    title: Reliability-based redundancy factor and cascade dynamics in structural
+      system reliability
+    year: '2026'
     citations: 0
   cLfMY9wAAAAJ:WqliGbK-hY8C:
     title: Seismic fragility curves of lifeline networks based on subset simulation
@@ -77,15 +72,15 @@ papers:
       networks
     year: '2023'
     citations: 0
+  cLfMY9wAAAAJ:WF5omc3nYNoC:
+    title: Maintenance decision-making for infrastructure systems using clustering-based
+      cooperative multi-agent deep Q-network
+    year: '2022'
+    citations: 0
   cLfMY9wAAAAJ:q3oQSFYPqjQC:
     title: Development of centrality-based selective recursive decomposition algorithm
       using network simplification
     year: '2022'
-    citations: 0
-  cLfMY9wAAAAJ:BrmTIyaxlBUC:
-    title: Centrality-based selective recursive decomposition algorithm for efficient
-      network reliability analysis
-    year: '2020'
     citations: 0
   cLfMY9wAAAAJ:eq2jaN3J8jMC:
     title: Development of Centrality-based Selective Recursive Decomposition Algorithm
@@ -96,21 +91,6 @@ papers:
     title: Centrality-based selective recursive decomposition algorithm for efficient
       network reliability analysis
     year: ''
-    citations: 0
-  cLfMY9wAAAAJ:OTTXONDVkokC:
-    title: Reliability-based redundancy factor and cascade dynamics in structural
-      system reliability
-    year: '2026'
-    citations: 0
-  cLfMY9wAAAAJ:IUKN3-7HHlwC:
-    title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based
-      subset simulation
-    year: '2026'
-    citations: 0
-  cLfMY9wAAAAJ:QYdC8u9Cj1oC:
-    title: Reliability-based redundancy factor and cascade dynamics in structural
-      system reliability
-    year: '2026'
     citations: 0
   cLfMY9wAAAAJ:dBIO0h50nwkC:
     title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based
@@ -171,7 +151,7 @@ citations_by_year:
   '2023': 8
   '2024': 17
   '2025': 24
-  '2026': 80
+  '2026': 81
 semanticscholar:
   lee2021multi:
     citations: 21
