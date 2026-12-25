@@ -6,61 +6,55 @@ metadata:
   source: public_profile_html
   scope: basic_profile_only
   observed_paper_ids:
-  - cLfMY9wAAAAJ:3htObqc8RwsC
-  - cLfMY9wAAAAJ:5awf1xo2G04C
-  - cLfMY9wAAAAJ:D_sINldO8mEC
-  - cLfMY9wAAAAJ:KbBQZpvPDL4C
-  - cLfMY9wAAAAJ:ODE9OILHJdcC
-  - cLfMY9wAAAAJ:OR75R8vi5nAC
-  - cLfMY9wAAAAJ:OcBU2YAGkTUC
-  - cLfMY9wAAAAJ:QYdC8u9Cj1oC
+  - cLfMY9wAAAAJ:ufrVoPGSRksC
   - cLfMY9wAAAAJ:UeHWp8X0CEIC
-  - cLfMY9wAAAAJ:WF5omc3nYNoC
-  - cLfMY9wAAAAJ:WqliGbK-hY8C
-  - cLfMY9wAAAAJ:Y5dfb0dijaUC
-  - cLfMY9wAAAAJ:b0M2c_1WBrUC
-  - cLfMY9wAAAAJ:dBIO0h50nwkC
-  - cLfMY9wAAAAJ:fFSKOagxvKUC
   - cLfMY9wAAAAJ:qjMakFHDy7sC
   - cLfMY9wAAAAJ:tkaPQYYpVKoC
-  - cLfMY9wAAAAJ:ufrVoPGSRksC
-  - cLfMY9wAAAAJ:yFnVuubrUp4C
+  - cLfMY9wAAAAJ:b0M2c_1WBrUC
+  - cLfMY9wAAAAJ:Y5dfb0dijaUC
+  - cLfMY9wAAAAJ:QYdC8u9Cj1oC
+  - cLfMY9wAAAAJ:WqliGbK-hY8C
+  - cLfMY9wAAAAJ:D_sINldO8mEC
+  - cLfMY9wAAAAJ:WF5omc3nYNoC
   - cLfMY9wAAAAJ:yMeIxYmEMEAC
+  - cLfMY9wAAAAJ:KbBQZpvPDL4C
+  - cLfMY9wAAAAJ:dBIO0h50nwkC
+  - cLfMY9wAAAAJ:5awf1xo2G04C
+  - cLfMY9wAAAAJ:eq2jaN3J8jMC
+  - cLfMY9wAAAAJ:3htObqc8RwsC
+  - cLfMY9wAAAAJ:yFnVuubrUp4C
+  - cLfMY9wAAAAJ:OR75R8vi5nAC
+  - cLfMY9wAAAAJ:fFSKOagxvKUC
+  - cLfMY9wAAAAJ:ODE9OILHJdcC
+  - cLfMY9wAAAAJ:OcBU2YAGkTUC
   unobserved_papers: preserved; counts may be older
 papers:
   cLfMY9wAAAAJ:ufrVoPGSRksC:
-    title: Efficient seismic reliability and fragility analysis of lifeline networks
-      using subset simulation
+    title: Efficient seismic reliability and fragility analysis of lifeline networks using subset simulation
     year: '2025'
     citations: 59
   cLfMY9wAAAAJ:UeHWp8X0CEIC:
-    title: Risk-informed operation and maintenance of complex lifeline systems using
-      parallelized multi-agent deep Q-network
+    title: Risk-informed operation and maintenance of complex lifeline systems using parallelized multi-agent deep Q-network
     year: '2023'
     citations: 29
   cLfMY9wAAAAJ:qjMakFHDy7sC:
-    title: Multi-scale seismic reliability assessment of networks by centrality-based
-      selective recursive decomposition algorithm
+    title: Multi-scale seismic reliability assessment of networks by centrality-based selective recursive decomposition algorithm
     year: '2021'
     citations: 29
   cLfMY9wAAAAJ:tkaPQYYpVKoC:
-    title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for
-      seismic reliability and complexity quantification of network connectivity
+    title: Dual graph-based Bayesian network modeling with Rao‐Blackwellization for seismic reliability and complexity quantification of network connectivity
     year: '2025'
     citations: 9
   cLfMY9wAAAAJ:b0M2c_1WBrUC:
-    title: 'Seismic performance management of aging road facilities in Korea: Part
-      2 - decision-making support technology and its application'
+    title: Seismic performance management of aging road facilities in Korea: Part 2 - decision-making support technology and its application
     year: '2024'
     citations: 6
   cLfMY9wAAAAJ:Y5dfb0dijaUC:
-    title: Network reliability analysis and complexity quantification using Bayesian
-      network and dual representation
+    title: Network reliability analysis and complexity quantification using Bayesian network and dual representation
     year: '2023'
     citations: 4
   cLfMY9wAAAAJ:QYdC8u9Cj1oC:
-    title: Reliability-based redundancy factor and cascade dynamics in structural
-      system reliability
+    title: Reliability-based redundancy factor and cascade dynamics in structural system reliability
     year: '2026'
     citations: 0
   cLfMY9wAAAAJ:WqliGbK-hY8C:
@@ -68,34 +62,32 @@ papers:
     year: '2024'
     citations: 0
   cLfMY9wAAAAJ:D_sINldO8mEC:
-    title: Development of seismic reliability analysis methods for large-scale infrastructure
-      networks
+    title: Development of seismic reliability analysis methods for large-scale infrastructure networks
     year: '2023'
     citations: 0
   cLfMY9wAAAAJ:WF5omc3nYNoC:
-    title: Maintenance decision-making for infrastructure systems using clustering-based
-      cooperative multi-agent deep Q-network
+    title: Maintenance decision-making for infrastructure systems using clustering-based cooperative multi-agent deep Q-network
     year: '2022'
     citations: 0
-  cLfMY9wAAAAJ:q3oQSFYPqjQC:
-    title: Development of centrality-based selective recursive decomposition algorithm
-      using network simplification
-    year: '2022'
+  cLfMY9wAAAAJ:yMeIxYmEMEAC:
+    title: Parallelized multi-agent deep reinforcement learning for optimal maintenance of large-scale infrastructure systems
+    year: ''
     citations: 0
-  cLfMY9wAAAAJ:eq2jaN3J8jMC:
-    title: Development of Centrality-based Selective Recursive Decomposition Algorithm
-      Using Network Simplification
-    year: '2022'
-    citations: 0
-  cLfMY9wAAAAJ:5awf1xo2G04C:
-    title: Centrality-based selective recursive decomposition algorithm for efficient
-      network reliability analysis
+  cLfMY9wAAAAJ:KbBQZpvPDL4C:
+    title: Combining Rao-Blackwellization and importance sampling for connectivity reliability analysis of networks with dependent components
     year: ''
     citations: 0
   cLfMY9wAAAAJ:dBIO0h50nwkC:
-    title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based
-      subset simulation
+    title: Redundancy factors for structural systems via Hamiltonian Monte Carlo-based subset simulation
     year: ''
+    citations: 0
+  cLfMY9wAAAAJ:5awf1xo2G04C:
+    title: Centrality-based selective recursive decomposition algorithm for efficient network reliability analysis
+    year: ''
+    citations: 0
+  cLfMY9wAAAAJ:eq2jaN3J8jMC:
+    title: Development of centrality-based selective recursive decomposition algorithm using network simplification
+    year: '2022'
     citations: 0
   cLfMY9wAAAAJ:3htObqc8RwsC:
     title: 부분집합 시뮬레이션 기반 사회기반시설 네트워크의 지진취약도 분석
@@ -120,16 +112,6 @@ papers:
   cLfMY9wAAAAJ:OcBU2YAGkTUC:
     title: 도로망 레질리언스 기반 교량 내진보강 최적 의사결정을 위한 확률기반 모델링, 추론 및 최적화
     year: '2018'
-    citations: 0
-  cLfMY9wAAAAJ:yMeIxYmEMEAC:
-    title: Parallelized multi-agent deep reinforcement learning for optimal maintenance
-      of large-scale infrastructure systems
-    year: ''
-    citations: 0
-  cLfMY9wAAAAJ:KbBQZpvPDL4C:
-    title: Combining Rao-Blackwellization and importance sampling for connectivity
-      reliability analysis of networks with dependent components
-    year: ''
     citations: 0
 profile:
   name: Dongkyu Lee
@@ -176,7 +158,11 @@ semanticscholar:
   lee2023network:
     citations: 2
     paper_id: d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18
-    url: https://www.semanticscholar.org/paper/Network-Reliability-Analysis-and-Complexity-Using-Lee-Byun/d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18
+    url: https://www.semanticscholar.org/paper/d1fbc04fe7a88f019cdc6c674a6051e24f0c3b18
+  lee2026reliability:
+    citations: 0
+    paper_id: ed59c401a374a2facee8e2151f2c17c8dda40ab3
+    url: https://www.semanticscholar.org/paper/ed59c401a374a2facee8e2151f2c17c8dda40ab3
 researchgate:
   lee2021multi:
     citations: 29
@@ -191,7 +177,7 @@ researchgate:
     citations: 60
     url: https://www.researchgate.net/publication/389133918
   lee2025dual:
-    citations: 7
+    citations: 8
     url: https://www.researchgate.net/publication/391340342
   lee2026reliability:
     citations: 0
