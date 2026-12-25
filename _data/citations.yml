@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-12-24 12:00:11'
+  last_updated: '2026-12-25 08:00:35'
   fetch_status: success
   timezone: UTC
   profile_url: https://scholar.google.com/citations?user=cLfMY9wAAAAJ&hl=en
@@ -136,8 +136,8 @@ profile:
   user_id: cLfMY9wAAAAJ
 metrics:
   citations:
-    all: 135
-    recent: 135
+    all: 136
+    recent: 136
   h_index:
     all: 5
     recent: 5
@@ -170,7 +170,7 @@ semanticscholar:
     paper_id: dcd45232ec45dd1e7c7191a10dd953acfb25a56b
     url: https://www.semanticscholar.org/paper/dcd45232ec45dd1e7c7191a10dd953acfb25a56b
   lee2025dual:
-    citations: 8
+    citations: 9
     paper_id: c3cf5d2d334da48390cb6c3e53ff2a1935186300
     url: https://www.semanticscholar.org/paper/c3cf5d2d334da48390cb6c3e53ff2a1935186300
   lee2023network:
