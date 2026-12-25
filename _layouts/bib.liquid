@@ -434,9 +434,9 @@
             {% capture semantic_scholar_api_url %}https://api.semanticscholar.org/graph/v1/paper/{{ semantic_scholar_id }}?fields=citationCount{% endcapture %}
             <a
               class="semantic-scholar-badge"
-              style="order: 3; margin-left: 0.4rem !important{% unless semantic_scholar_data.citations %}; display: none{% endunless %}"
+              style="order: 3; margin-left: 0.4rem !important{% unless semantic_scholar_data.citations > 0 %}; display: none{% endunless %}"
               data-semantic-scholar-id="{{ semantic_scholar_id }}"
-              {% if semantic_scholar_data.citations %}
+              {% if semantic_scholar_data.citations > 0 %}
                 data-semantic-scholar-static="true"
               {% endif %}
               href="{% if semantic_scholar_data.paper_id %}https://www.semanticscholar.org/paper/{{ semantic_scholar_data.paper_id }}{% else %}https://www.semanticscholar.org/search?q={{ semantic_scholar_query | url_encode }}&sort=relevance{% endif %}"
@@ -444,7 +444,7 @@
               role="button"
             >
               <img
-                src="{% if semantic_scholar_data.citations %}https://img.shields.io/badge/-{{ semantic_scholar_data.citations }}-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige&cacheSeconds=86400{% else %}https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=&logo=semanticscholar&logoColor=1857B6&color=1857B6&labelColor=beige&cacheSeconds=86400{% endif %}"
+                src="{% if semantic_scholar_data.citations > 0 %}https://img.shields.io/badge/-{{ semantic_scholar_data.citations }}-1857B6?logo=semanticscholar&logoColor=1857B6&labelColor=beige&cacheSeconds=86400{% else %}https://img.shields.io/badge/dynamic/json?url={{ semantic_scholar_api_url | url_encode }}&query=$.citationCount&label=&logo=semanticscholar&logoColor=1857B6&color=1857B6&labelColor=beige&cacheSeconds=86400{% endif %}"
                 alt="Semantic Scholar citation count"
               >
             </a>
